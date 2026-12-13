@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-12T00:20:14",
+  "seed": 2026,
+  "trials_per_point": 60,
+  "relays": {
+    "points": 33,
+    "best_success_rate": 1.0,
+    "max_relays": 40
+  },
+  "hops": {
+    "points": 27,
+    "best_success_rate": 1.0,
+    "max_hops": 10
+  },
+  "attacks": {
+    "total": 10,
+    "passed": 10,
+    "failed": []
+  },
+  "fraud": {
+    "n": 2100,
+    "fraud_rate": 0.0476,
+    "precision": 0.5041,
+    "recall": 0.62,
+    "f1": 0.5561,
+    "auc": 0.9561,
+    "threshold": 40,
+    "best_threshold": 40
+  },
+  "demo": {
+    "status": "APPROVED",
+    "path": [
+      "sender",
+      "relay-01",
+      "relay-02",
+      "relay-03",
+      "relay-04"
+    ],
+    "uploads": 2,
+    "duplicates": 1,
+    "receipt_verified": true
+  },
+  "charts": {
+    "success_vs_relays": "charts\\success_vs_relays.png",
+    "success_vs_hops": "charts\\success_vs_hops.png",
+    "latency_vs_relays": "charts\\latency_vs_relays.png",
+    "attack_outcomes": "charts\\attack_outcomes.png",
+    "fraud_scores": "charts\\fraud_scores.png",
+    "precision_recall": "charts\\precision_recall.png",
+    "mesh_topology": "charts\\mesh_topology.png"
+  },
+  "results": {
+    "relays_json": "results\\success_vs_relays.json",
+    "relays_csv": "results\\success_vs_relays.csv",
+    "hops_json": "results\\success_vs_hops.json",
+    "hops_csv": "results\\success_vs_hops.csv",
+    "attacks_json": "results\\attacks.json",
+    "fraud_json": "results\\fraud_eval.json",
+    "demo_json": "results\\demo_run.json"
+  }
+}

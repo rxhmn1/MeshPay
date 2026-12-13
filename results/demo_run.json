@@ -1,0 +1,411 @@
+{
+  "transport": "in-process",
+  "payload": {
+    "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+    "sender_vpa": "asha@demo",
+    "receiver_vpa": "ravi@demo",
+    "amount_paise": 25000,
+    "nonce": "acbaa9c0070e21a2c18b366509a655b691074e193d9ceb0d5c65f2ad032b8f23",
+    "created_at_ms": 1797066000000,
+    "expires_at_ms": 1797066120000,
+    "memo": "coffee after the concert"
+  },
+  "envelope": {
+    "version": 1,
+    "envelope_id": "67c0ffb913ed9c4c36d87a53bcbdb37da55a1a512ec13a3c584fd781181ffb34",
+    "wrapped_key_bytes": 256,
+    "ciphertext_bytes": 458,
+    "hops_left": 8,
+    "route": [],
+    "ciphertext_preview": "vaurfj2ggYaqMBfzyMy3/lC9dfplO4K7dwvp1hG9O97wlMot..."
+  },
+  "mesh_result": {
+    "status": "APPROVED",
+    "approved": true,
+    "delivery_ticks": 4,
+    "total_ticks": 8,
+    "uploads": 2,
+    "duplicates": 1,
+    "forwardings": 8,
+    "path": [
+      "sender",
+      "relay-01",
+      "relay-02",
+      "relay-03",
+      "relay-04"
+    ],
+    "receipt_path": [
+      "relay-04",
+      "relay-03",
+      "relay-02",
+      "relay-01",
+      "sender"
+    ],
+    "receipt_verified": true,
+    "receipt_ticks": 4,
+    "envelope_id": "67c0ffb913ed9c4c36d87a53bcbdb37da55a1a512ec13a3c584fd781181ffb34",
+    "nodes_visited": 9,
+    "bank_result": {
+      "status": "APPROVED",
+      "message": "Payment approved and settled.",
+      "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+      "sender_vpa": "asha@demo",
+      "receiver_vpa": "ravi@demo",
+      "amount_paise": 25000,
+      "risk_score": 23,
+      "risk_band": "low",
+      "risk_flags": [
+        "new_receiver",
+        "long_relay_chain",
+        "new_account"
+      ],
+      "risk_explanations": [
+        "new_receiver (+10): sender has never paid this receiver before",
+        "long_relay_chain (+8): packet traversed 4 relays",
+        "new_account (+5): sender has fewer than two prior payments"
+      ],
+      "receipt": {
+        "schema": "meshpaysim.receipt.v1",
+        "receipt_id": "968b3e75-e178-40e0-80b2-fb6be43cb298",
+        "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+        "status": "APPROVED",
+        "amount_paise": 25000,
+        "sender_vpa": "asha@demo",
+        "receiver_vpa": "ravi@demo",
+        "issued_at_ms": 1797066000000,
+        "bank_signature": "D40ZeRuuz1OrpeFOf7PIuwoPxkkYEZsup01w1zJCXd6pxfQqM4qs6Y9oqMKda6tLhXWGinsy78atT3GbQh46EAUT98iUJbNdhz41N7WBU3E79JKysklHQH/pg4QqOvcQlmMT1jZknVQewoLFQ9oK8QGlnoq7WxvT3B65/NIXXDTG+NdBJE9gL4+GE535fPHatE0kaQASEKqldh18o0UG96XrPJQKARMAy3VQbdVrIgKiMoeoOlPregcTTpfNmNEg1Ke6D3Sebwi1/AJdgzx1vx18PVPbkFacl5OFBEB7eSKPyFoAX9KPs5t2fLrAHU4kPcU8lhhz2W0Pqxw6vuuw7Q=="
+      },
+      "original_status": null,
+      "ledger_id": "ca2694f4-372c-4e2b-9ab0-a5a3233d17d1",
+      "hops_observed": 4
+    },
+    "events": [
+      {
+        "tick": 0,
+        "event": "forward",
+        "from": "sender",
+        "to": "relay-01",
+        "hops_left": 7
+      },
+      {
+        "tick": 1,
+        "event": "forward",
+        "from": "relay-01",
+        "to": "relay-02",
+        "hops_left": 6
+      },
+      {
+        "tick": 2,
+        "event": "forward",
+        "from": "relay-02",
+        "to": "relay-03",
+        "hops_left": 5
+      },
+      {
+        "tick": 3,
+        "event": "forward",
+        "from": "relay-03",
+        "to": "relay-04",
+        "hops_left": 4
+      },
+      {
+        "tick": 4,
+        "event": "upload",
+        "node": "relay-04",
+        "status": "APPROVED",
+        "observed_hops": 4,
+        "risk_score": 23
+      },
+      {
+        "tick": 4,
+        "event": "approved",
+        "node": "relay-04",
+        "status": "APPROVED"
+      },
+      {
+        "tick": 4,
+        "event": "forward",
+        "from": "relay-04",
+        "to": "relay-05",
+        "hops_left": 3
+      },
+      {
+        "tick": 5,
+        "event": "forward",
+        "from": "relay-05",
+        "to": "relay-06",
+        "hops_left": 2
+      },
+      {
+        "tick": 6,
+        "event": "forward",
+        "from": "relay-06",
+        "to": "relay-07",
+        "hops_left": 1
+      },
+      {
+        "tick": 7,
+        "event": "upload",
+        "node": "relay-07",
+        "status": "DUPLICATE",
+        "observed_hops": 7,
+        "risk_score": 23
+      },
+      {
+        "tick": 7,
+        "event": "forward",
+        "from": "relay-07",
+        "to": "relay-08",
+        "hops_left": 0
+      }
+    ]
+  },
+  "replay_result": {
+    "status": "DUPLICATE",
+    "message": "Duplicate of packet f7024055...; original outcome was APPROVED. No money moved.",
+    "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+    "sender_vpa": "asha@demo",
+    "receiver_vpa": "ravi@demo",
+    "amount_paise": 25000,
+    "risk_score": 23,
+    "risk_band": "low",
+    "risk_flags": [
+      "new_receiver",
+      "long_relay_chain",
+      "new_account"
+    ],
+    "risk_explanations": [
+      "new_receiver (+10): sender has never paid this receiver before",
+      "long_relay_chain (+8): packet traversed 4 relays",
+      "new_account (+5): sender has fewer than two prior payments"
+    ],
+    "receipt": {
+      "schema": "meshpaysim.receipt.v1",
+      "receipt_id": "968b3e75-e178-40e0-80b2-fb6be43cb298",
+      "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+      "status": "APPROVED",
+      "amount_paise": 25000,
+      "sender_vpa": "asha@demo",
+      "receiver_vpa": "ravi@demo",
+      "issued_at_ms": 1797066000000,
+      "bank_signature": "D40ZeRuuz1OrpeFOf7PIuwoPxkkYEZsup01w1zJCXd6pxfQqM4qs6Y9oqMKda6tLhXWGinsy78atT3GbQh46EAUT98iUJbNdhz41N7WBU3E79JKysklHQH/pg4QqOvcQlmMT1jZknVQewoLFQ9oK8QGlnoq7WxvT3B65/NIXXDTG+NdBJE9gL4+GE535fPHatE0kaQASEKqldh18o0UG96XrPJQKARMAy3VQbdVrIgKiMoeoOlPregcTTpfNmNEg1Ke6D3Sebwi1/AJdgzx1vx18PVPbkFacl5OFBEB7eSKPyFoAX9KPs5t2fLrAHU4kPcU8lhhz2W0Pqxw6vuuw7Q=="
+    },
+    "original_status": "APPROVED",
+    "ledger_id": "ca2694f4-372c-4e2b-9ab0-a5a3233d17d1",
+    "hops_observed": 0
+  },
+  "balances": {
+    "sender_initial_paise": 500000,
+    "receiver_initial_paise": 0,
+    "sender_final_paise": 475000,
+    "receiver_final_paise": 25000
+  },
+  "bank": {
+    "stats": {
+      "submissions": 3,
+      "by_status": {
+        "APPROVED": 1,
+        "DUPLICATE": 2
+      },
+      "ledger_transactions": 1,
+      "settled_paise": 25000,
+      "processed_packet_ids": 1,
+      "seen_nonces": 1,
+      "accounts": 2
+    },
+    "ledger": [
+      {
+        "ledger_id": "ca2694f4-372c-4e2b-9ab0-a5a3233d17d1",
+        "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+        "envelope_id": "67c0ffb913ed9c4c36d87a53bcbdb37da55a1a512ec13a3c584fd781181ffb34",
+        "sender_vpa": "asha@demo",
+        "receiver_vpa": "ravi@demo",
+        "amount_paise": 25000,
+        "timestamp_ms": 1797066000000,
+        "status": "APPROVED",
+        "risk_score": 23,
+        "risk_flags": [
+          "new_receiver",
+          "long_relay_chain",
+          "new_account"
+        ],
+        "hops_observed": 4
+      }
+    ],
+    "audit": [
+      {
+        "at_ms": 1797066000000,
+        "status": "APPROVED",
+        "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+        "sender_vpa": "asha@demo",
+        "receiver_vpa": "ravi@demo",
+        "amount_paise": 25000,
+        "risk_score": 23,
+        "risk_band": "low",
+        "risk_flags": [
+          "new_receiver",
+          "long_relay_chain",
+          "new_account"
+        ],
+        "hops_observed": 4,
+        "original_status": null
+      },
+      {
+        "at_ms": 1797066000000,
+        "status": "DUPLICATE",
+        "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+        "sender_vpa": "asha@demo",
+        "receiver_vpa": "ravi@demo",
+        "amount_paise": 25000,
+        "risk_score": 23,
+        "risk_band": "low",
+        "risk_flags": [
+          "new_receiver",
+          "long_relay_chain",
+          "new_account"
+        ],
+        "hops_observed": 7,
+        "original_status": "APPROVED"
+      },
+      {
+        "at_ms": 1797066000000,
+        "status": "DUPLICATE",
+        "packet_id": "f7024055-80cd-4ba7-950d-d0c048d70d9b",
+        "sender_vpa": "asha@demo",
+        "receiver_vpa": "ravi@demo",
+        "amount_paise": 25000,
+        "risk_score": 23,
+        "risk_band": "low",
+        "risk_flags": [
+          "new_receiver",
+          "long_relay_chain",
+          "new_account"
+        ],
+        "hops_observed": 0,
+        "original_status": "APPROVED"
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "node_id": "sender",
+        "x": 0.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "sender"
+      },
+      {
+        "node_id": "relay-01",
+        "x": 24.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-02",
+        "x": 48.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-03",
+        "x": 72.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-04",
+        "x": 96.0,
+        "y": 0.0,
+        "online": true,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-05",
+        "x": 120.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-06",
+        "x": 144.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-07",
+        "x": 168.0,
+        "y": 0.0,
+        "online": true,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "relay-08",
+        "x": 192.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "relay"
+      },
+      {
+        "node_id": "receiver",
+        "x": 216.0,
+        "y": 0.0,
+        "online": false,
+        "radio_range": 28.0,
+        "kind": "receiver"
+      }
+    ],
+    "edges": [
+      {
+        "source": "relay-01",
+        "target": "sender"
+      },
+      {
+        "source": "relay-01",
+        "target": "relay-02"
+      },
+      {
+        "source": "relay-02",
+        "target": "relay-03"
+      },
+      {
+        "source": "relay-03",
+        "target": "relay-04"
+      },
+      {
+        "source": "relay-04",
+        "target": "relay-05"
+      },
+      {
+        "source": "relay-05",
+        "target": "relay-06"
+      },
+      {
+        "source": "relay-06",
+        "target": "relay-07"
+      },
+      {
+        "source": "relay-07",
+        "target": "relay-08"
+      },
+      {
+        "source": "receiver",
+        "target": "relay-08"
+      }
+    ]
+  }
+}

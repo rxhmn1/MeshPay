@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshpaysim"
+version = "1.0.0"
+description = "Offline UPI-style payment simulation over a mesh network"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.40"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+meshpaysim = "meshpaysim.cli:main"
+meshpay = "meshpaysim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["meshpaysim*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

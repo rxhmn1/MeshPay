@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Exact replay",
+    "description": "Submit an already-approved envelope a second time.",
+    "expected": "First copy APPROVED, second DUPLICATE, exactly one debit.",
+    "attempts": 2,
+    "observed": {
+      "APPROVED": 1,
+      "DUPLICATE": 1
+    },
+    "sender_delta_paise": -50000,
+    "receiver_delta_paise": 50000,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "The stored result is returned; the ledger is not touched again."
+    ]
+  },
+  {
+    "name": "Nonce reuse with a new packet ID",
+    "description": "A buggy or malicious sender reuses the nonce but changes the packet ID.",
+    "expected": "First APPROVED, second REPLAY because the nonce store is independent.",
+    "attempts": 2,
+    "observed": {
+      "APPROVED": 1,
+      "REPLAY": 1
+    },
+    "sender_delta_paise": -50000,
+    "receiver_delta_paise": 50000,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "This is why the packet ID and the nonce are both checked."
+    ]
+  },
+  {
+    "name": "Concurrent duplicate flood",
+    "description": "Fire 50 identical copies at the bank at the same instant.",
+    "expected": "Exactly one APPROVED, the rest DUPLICATE, one debit.",
+    "attempts": 50,
+    "observed": {
+      "APPROVED": 1,
+      "DUPLICATE": 49
+    },
+    "sender_delta_paise": -50000,
+    "receiver_delta_paise": 50000,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "The packet-ID reservation and balance mutation happen under one lock.",
+      "A check-then-record implementation would let multiple copies through."
+    ]
+  },
+  {
+    "name": "Ciphertext tampering",
+    "description": "A relay flips one byte of the encrypted payload.",
+    "expected": "TAMPERED from AES-GCM authentication; no money moves.",
+    "attempts": 1,
+    "observed": {
+      "TAMPERED": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": []
+  },
+  {
+    "name": "Wrapped-key tampering",
+    "description": "A relay corrupts the RSA-wrapped AES key.",
+    "expected": "TAMPERED during RSA-OAEP unwrap; no money moves.",
+    "attempts": 1,
+    "observed": {
+      "TAMPERED": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": []
+  },
+  {
+    "name": "Expired packet",
+    "description": "A packet captured yesterday is replayed today.",
+    "expected": "EXPIRED from the TTL check; no money moves.",
+    "attempts": 1,
+    "observed": {
+      "EXPIRED": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "TTL alone still allows replays inside the window, hence the nonce."
+    ]
+  },
+  {
+    "name": "Future-dated packet",
+    "description": "An attacker tries to mint a packet that stays valid for a long time.",
+    "expected": "INVALID because the timestamp exceeds the allowed clock skew.",
+    "attempts": 1,
+    "observed": {
+      "INVALID": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": []
+  },
+  {
+    "name": "Forged sender signature",
+    "description": "An attacker encrypts a payment claiming to be another user.",
+    "expected": "BAD_SIGNATURE because encryption does not authenticate the sender.",
+    "attempts": 1,
+    "observed": {
+      "BAD_SIGNATURE": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "This is the gap Ed25519 signatures close."
+    ]
+  },
+  {
+    "name": "Unknown sender",
+    "description": "A packet claims a VPA that has no registered device.",
+    "expected": "UNKNOWN_ACCOUNT; nothing is debited.",
+    "attempts": 1,
+    "observed": {
+      "UNKNOWN_ACCOUNT": 1
+    },
+    "sender_delta_paise": 0,
+    "receiver_delta_paise": 0,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": []
+  },
+  {
+    "name": "Forged bank receipt",
+    "description": "A relay or receiver alters the bank's signature on the approval receipt.",
+    "expected": "RSA-PSS verification fails; the underlying payment is still valid.",
+    "attempts": 1,
+    "observed": {
+      "RECEIPT_REJECTED": 1
+    },
+    "sender_delta_paise": -50000,
+    "receiver_delta_paise": 50000,
+    "total_supply_delta_paise": 0,
+    "passed": true,
+    "notes": [
+      "Receipts are signed so the sender can prove the bank approved."
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+cryptography>=42
+matplotlib>=3.8
+numpy>=1.26
+streamlit>=1.40
+pytest>=8
